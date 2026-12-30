@@ -1,0 +1,230 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --stage-bg: #0c0f0e;
+  --panel-bg: #131816;
+  --line-subtle: rgba(232, 244, 236, 0.08);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  font-family: var(--font-sans);
+  background-color: var(--stage-bg);
+  color: #edf3ef;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Calm dark scrollbar */
+.nane-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.nane-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.nane-scroll::-webkit-scrollbar-thumb {
+  background: rgba(232, 244, 236, 0.12);
+  border-radius: 9999px;
+}
+.nane-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(232, 244, 236, 0.22);
+}
+
+/* Clean dark range slider */
+input[type="range"].nane-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(232, 244, 236, 0.14);
+  outline: none;
+}
+input[type="range"].nane-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #4ade80;
+  border: 2px solid #0c0f0e;
+  cursor: pointer;
+}
+input[type="range"].nane-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #4ade80;
+  border: 2px solid #0c0f0e;
+  cursor: pointer;
+}
+
+/* Subtle dark studio stage backdrop */
+.nane-stage {
+  background:
+    radial-gradient(ellipse 52% 48% at 50% 58%, rgba(34, 197, 94, 0.1) 0%, transparent 72%),
+    #0c0f0e;
+}
+
+.nane-stage-gift {
+  background:
+    radial-gradient(ellipse 58% 52% at 50% 56%, rgba(245, 158, 11, 0.16) 0%, rgba(34, 197, 94, 0.08) 45%, transparent 74%),
+    #0c0f0e;
+}
+
+/* Soft edge vignette blending portrait into dark stage */
+.nane-image-mask {
+  -webkit-mask-image: radial-gradient(ellipse 86% 88% at 50% 52%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 86% 88% at 50% 52%, #000 62%, transparent 100%);
+}
+
+/* Subtle, natural animations grounded to the perch (inspired by reference video) */
+@keyframes nane-idle-calm {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1.01) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -1.5px, 0) scale(1.018) rotate(-0.6deg);
+  }
+}
+
+@keyframes nane-talk-gentle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1.02) rotate(0deg);
+  }
+  35% {
+    transform: translate3d(-1px, -2px, 0) scale(1.026) rotate(-1.6deg);
+  }
+  70% {
+    transform: translate3d(1px, 0, 0) scale(1.02) rotate(1.1deg);
+  }
+}
+
+@keyframes nane-head-shake-clean {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1.03) rotate(0deg);
+  }
+  20% {
+    transform: translate3d(-3px, -1px, 0) scale(1.038) rotate(-4.2deg);
+  }
+  45% {
+    transform: translate3d(3px, 0, 0) scale(1.032) rotate(3.2deg);
+  }
+  70% {
+    transform: translate3d(-3px, -1px, 0) scale(1.036) rotate(-3.5deg);
+  }
+}
+
+@keyframes nane-flap-hop {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  35% {
+    transform: translate3d(0, -10px, 0) scale(1.03);
+  }
+  70% {
+    transform: translate3d(0, -2px, 0) scale(1.01);
+  }
+}
+
+@keyframes nane-bubble-in {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes nane-toast-in {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  82% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes nane-chat-in {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes nane-sound-bar {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+
+.anim-parrot-idle {
+  animation: nane-idle-calm 4.2s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.anim-parrot-talk {
+  animation: nane-talk-gentle 0.55s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.anim-parrot-shake {
+  animation: nane-head-shake-clean 0.65s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.anim-parrot-flap {
+  animation: nane-flap-hop 0.48s cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
+  transform-origin: center bottom;
+}
+
+.anim-bubble-in {
+  animation: nane-bubble-in 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.anim-toast-in {
+  animation: nane-toast-in 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.anim-chat-in {
+  animation: nane-chat-in 0.18s ease-out forwards;
+}
+
+.anim-sound-bar {
+  animation: nane-sound-bar 0.5s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-parrot-idle,
+  .anim-parrot-talk,
+  .anim-parrot-shake,
+  .anim-parrot-flap,
+  .anim-sound-bar {
+    animation: none !important;
+  }
+}

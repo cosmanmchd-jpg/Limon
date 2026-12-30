@@ -1,0 +1,6 @@
+{
+  "name": "Nane — Canlı Yayın Papağanı",
+  "description": "Türkçe çalışan, hazırcevap ve animasyonlu etkileşimli canlı yayın papağanı simülasyonu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

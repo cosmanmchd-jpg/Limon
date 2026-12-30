@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lafazan Limon</title>
+<meta name="claude:search" content="Lafazan Limon adlı yeşil papağanın videolu sahnesi. Düğmelerle papağan sakin durur, dalda yürür ya da sinirlenir; cik sesi ve Türkçe replikler duyulur.">
+<style>
+:root{color-scheme:dark;--bg:#0f1c12;--fg:#fff;--hot:#ffd23f}
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,sans-serif;text-align:center}
+video{display:block;margin:auto;max-width:100%;max-height:70vh}
+p{min-height:2.6em;margin:8px 12px;font-size:19px;font-weight:700}
+button{font:inherit;font-weight:800;border:0;border-radius:10px;padding:12px 14px;margin:4px;background:var(--hot);color:#0f1c12}
+</style>
+</head>
+<body>
+<video id="v" src="limon.mp4" muted playsinline autoplay preload="auto"></video>
+<p id="say">Ben Lafazan Limon, yapay zekâ papağanım!</p>
+<button data-k="yuru" data-t="Yazın la, sustukça sıkılıyorum!">Yürü</button>
+<button data-k="sinir" data-t="Saçmalama la! Tepemin tüyünü attırma!">Sinirlen</button>
+<button data-k="konus" data-t="Vay vay vay! Ayşe Sultan gül atmış!">Konuş</button>
+<script>
+// [başlangıç, bitiş] saniye
+const S={yuru:[0,3.1],sinir:[3.4,6.6],sakin:[7.6,9.95],konus:[3.35,4.3]};
+let talkUntil=0;
+const speech=new Audio();
+speech.onended=()=>{talkUntil=0};
+const v=document.getElementById('v');
+let seg='sakin',ac;
+function play(k){seg=k;v.currentTime=S[k][0];v.play().catch(()=>{})}
+v.addEventListener('loadedmetadata',()=>play('sakin'),{once:true});
+(function tick(){
+  if(v.readyState>1&&(v.currentTime>=S[seg][1]||v.ended))play(seg==='konus'&&Date.now()<talkUntil?'konus':'sakin');
+  requestAnimationFrame(tick);
+})();
+function chirp(){
+  try{
+    ac=ac||new AudioContext();ac.resume();
+    [0,.13,.3].forEach((d,i)=>{
+      const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+d;
+      o.type='sawtooth';o.frequency.setValueAtTime(1500+i*300,t);o.frequency.exponentialRampToValueAtTime(2900,t+.05);o.frequency.exponentialRampToValueAtTime(1200,t+.11);
+      g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.11);
+      o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.12);
+    });
+  }catch(e){}
+}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  talkUntil=Date.now()+b.dataset.t.length*90;
+  play(b.dataset.k);chirp();
+  document.getElementById('say').textContent=b.dataset.t;
+  speech.src=b.dataset.k+'.wav';
+  talkUntil=Date.now()+8000;
+  speech.play().catch(()=>{document.getElementById('say').textContent+=' (ses açılamadı)'});
+});
+</script>
+</body>
+</html>
